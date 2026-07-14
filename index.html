@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SewaLokal Banjarmasin - Platform Sewa Barang Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary-fixed": "#c1ecd4",
+                "on-primary-fixed-variant": "#274e3d",
+                "tertiary": "#002d0f",
+                "primary-container": "#1b4332",
+                "inverse-primary": "#a5d0b9",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#005322",
+                "error-container": "#ffdad6",
+                "tertiary-fixed": "#66ff8e",
+                "surface-container": "#edeeef",
+                "on-error-container": "#93000a",
+                "background": "#f8f9fa",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#001d32",
+                "on-primary-fixed": "#002114",
+                "secondary-container": "#67bafd",
+                "on-tertiary": "#ffffff",
+                "inverse-surface": "#2e3132",
+                "surface": "#f8f9fa",
+                "primary": "#012d1d",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f8f9fa",
+                "surface-container-high": "#e7e8e9",
+                "surface-tint": "#3f6653",
+                "outline": "#717973",
+                "on-error": "#ffffff",
+                "surface-variant": "#e1e3e4",
+                "secondary-fixed-dim": "#94ccff",
+                "on-surface": "#191c1d",
+                "secondary-fixed": "#cde5ff",
+                "on-secondary-container": "#004972",
+                "surface-dim": "#d9dadb",
+                "tertiary-container": "#00461c",
+                "inverse-on-surface": "#f0f1f2",
+                "on-primary-container": "#86af99",
+                "surface-container-low": "#f3f4f5",
+                "on-background": "#191c1d",
+                "outline-variant": "#c1c8c2",
+                "surface-container-highest": "#e1e3e4",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#00bf58",
+                "primary-fixed-dim": "#a5d0b9",
+                "secondary": "#006399",
+                "tertiary-fixed-dim": "#3de273",
+                "on-surface-variant": "#414844",
+                "on-secondary-fixed-variant": "#004b74",
+                "on-tertiary-fixed": "#002109"
+              },
+              borderRadius: {
+                DEFAULT: "0.125rem",
+                lg: "0.25rem",
+                xl: "0.5rem",
+                full: "0.75rem",
+                "2xl": "1rem"
+              },
+              spacing: {
+                unit: "8px",
+                gutter: "24px",
+                "margin-desktop": "40px",
+                "container-max": "1280px",
+                "margin-mobile": "16px"
+              },
+              fontFamily: {
+                "label-sm": ["Inter", "sans-serif"],
+                "headline-lg-mobile": ["Montserrat", "sans-serif"],
+                "label-md": ["Inter", "sans-serif"],
+                "body-md": ["Inter", "sans-serif"],
+                "body-lg": ["Inter", "sans-serif"],
+                "headline-md": ["Montserrat", "sans-serif"],
+                "display-lg": ["Montserrat", "sans-serif"],
+                "headline-lg": ["Montserrat", "sans-serif"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        /* Smooth micro-animations & transitions */
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c8c2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #717973;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col selection:bg-primary-fixed selection:text-primary">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- TopNavBar -->
+    <nav class="bg-surface/90 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between w-full px-margin-mobile md:px-margin-desktop py-3 max-w-container-max mx-auto border-b border-outline-variant shadow-sm transition-all">
+        <div class="flex items-center gap-gutter">
+            <a href="#" onclick="switchTab('katalog'); return false;" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-md group-hover:scale-105 transition-transform">
+                    <span class="material-symbols-outlined text-2xl">handshake</span>
+                </div>
+                <div>
+                    <span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight block leading-none">SewaLokal</span>
+                    <span class="text-[10px] font-semibold text-secondary uppercase tracking-widest block mt-0.5">Banjarmasin</span>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-2 ml-4">
+                <button id="nav-katalog" onclick="switchTab('katalog')" class="nav-btn px-4 py-2 rounded-full text-primary font-bold bg-primary-fixed/50 text-label-md font-label-md transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">explore</span>
+                    Katalog
+                </button>
+                <button id="nav-rak" onclick="switchTab('rak')" class="nav-btn px-4 py-2 rounded-full text-on-surface-variant hover:text-primary text-label-md font-label-md hover:bg-surface-container-low transition-all flex items-center gap-1.5 relative">
+                    <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                    Rak Pribadi
+                    <span id="wishlist-badge" class="hidden bg-secondary text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
+                </button>
+                <button id="nav-mitra" onclick="switchTab('mitra')" class="nav-btn px-4 py-2 rounded-full text-on-surface-variant hover:text-primary text-label-md font-label-md hover:bg-surface-container-low transition-all flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">add_business</span>
+                    Sewakan Barang
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-md mx-gutter hidden md:block">
+            <div class="relative flex items-center w-full h-11 rounded-full focus-within:shadow-md focus-within:border-primary transition-all bg-surface-container-low border border-outline-variant overflow-hidden">
+                <div class="grid place-items-center h-full w-12 text-on-surface-variant">
+                    <span class="material-symbols-outlined">search</span>
+                </div>
+                <input id="search-input" oninput="handleSearch(this.value)" class="h-full w-full outline-none text-body-md font-body-md text-on-surface bg-transparent pr-4 focus:ring-0 border-none placeholder-on-surface-variant/70" placeholder="Cari tenda, kamera, drone di BJM..." type="text"/>
+                <button id="clear-search" onclick="clearSearch()" class="hidden grid place-items-center h-full w-10 text-on-surface-variant hover:text-on-surface">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-3">
+            <button onclick="switchTab('rak')" class="relative text-on-surface-variant hover:bg-surface-container-low p-2.5 rounded-full transition-colors flex items-center justify-center border border-transparent hover:border-outline-variant" title="Rak Pribadi">
+                <span class="material-symbols-outlined">favorite</span>
+                <span id="nav-heart-count" class="absolute -top-1 -right-1 bg-[#c5221f] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+            <button onclick="switchTab('mitra')" class="hidden sm:flex bg-primary hover:bg-primary-container text-on-primary px-4 py-2 rounded-full text-label-md font-label-md font-semibold transition-all shadow-sm items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Pasang Iklan
+            </button>
+            
+            <!-- Auth Buttons / User Profile Button -->
+            <div id="auth-nav-container" class="flex items-center gap-2">
+                <button onclick="openAuthModal('login')" id="btn-login-trigger" class="text-on-surface font-semibold text-label-md px-3.5 py-1.5 rounded-full hover:bg-surface-container-low transition-colors hidden md:inline-block">
+                    Masuk
+                </button>
+                <button onclick="openAuthModal('register')" id="btn-register-trigger" class="bg-[#1b4332] hover:bg-[#133023] text-white font-bold text-label-md px-4 py-2 rounded-full transition-all shadow-sm flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">person</span>
+                    <span>Daftar Akun</span>
+                </button>
+            </div>
+
+            <!-- Logged In Profile Menu (Hidden by default) -->
+            <div id="user-profile-container" class="hidden relative">
+                <button onclick="toggleProfileDropdown()" class="flex items-center gap-2 bg-primary-fixed/60 hover:bg-primary-fixed border border-primary/20 px-3 py-1.5 rounded-full transition-all">
+                    <div class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center" id="user-avatar-text">U</div>
+                    <span id="user-display-name" class="text-label-md font-bold text-primary max-w-[100px] truncate">User</span>
+                    <span class="material-symbols-outlined text-sm text-primary">expand_more</span>
+                </button>
+                <!-- Dropdown -->
+                <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-xl py-1.5 z-50">
+                    <div class="px-4 py-2 border-b border-outline-variant/60">
+                        <p class="text-xs text-on-surface-variant">Login sebagai:</p>
+                        <p id="user-display-email" class="text-xs font-bold text-on-surface truncate">email@domain.com</p>
+                    </div>
+                    <a href="#" onclick="switchTab('rak'); toggleProfileDropdown(); return false;" class="px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">inventory_2</span>
+                        Rak Pribadi
+                    </a>
+                    <a href="#" onclick="switchTab('mitra'); toggleProfileDropdown(); return false;" class="px-4 py-2 text-sm text-on-surface hover:bg-surface-container-low flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">add_business</span>
+                        Kelola Toko Saya
+                    </a>
+                    <button onclick="handleLogout()" class="w-full text-left px-4 py-2 text-sm text-[#c5221f] hover:bg-error-container/20 flex items-center gap-2 border-t border-outline-variant/60">
+                        <span class="material-symbols-outlined text-sm">logout</span>
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Category & Search Bar (Visible only on mobile) -->
+    <div class="md:hidden px-4 pt-3 pb-2 bg-surface border-b border-outline-variant">
+        <div class="relative flex items-center w-full h-10 rounded-full bg-surface-container-low border border-outline-variant px-3 mb-3">
+            <span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+            <input oninput="handleSearch(this.value)" class="w-full bg-transparent outline-none text-sm text-on-surface" placeholder="Cari barang di BJM..."/>
+        </div>
+        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-2 scrollbar-none">
+            <div class="flex gap-2">
+                <button onclick="switchTab('katalog')" class="px-3 py-1 rounded-full text-xs font-bold bg-primary text-on-primary whitespace-nowrap">Katalog</button>
+                <button onclick="switchTab('rak')" class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-high text-on-surface whitespace-nowrap">Rak Pribadi</button>
+                <button onclick="switchTab('mitra')" class="px-3 py-1 rounded-full text-xs font-medium bg-surface-container-high text-on-surface whitespace-nowrap">+ Sewakan</button>
+            </div>
+            <button onclick="openAuthModal('login')" id="mobile-login-btn" class="px-3 py-1 rounded-full text-xs font-bold bg-secondary text-white whitespace-nowrap">Masuk</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 max-w-container-max w-full mx-auto flex relative">
+
+        <!-- SCREEN 1: KATALOG (Active) -->
+        <div id="screen-katalog" class="flex-1 flex w-full fade-in">
+            <!-- SideNavBar -->
+            <aside class="w-72 hidden lg:flex flex-col gap-unit p-unit overflow-y-auto bg-surface-container-low border-r border-outline-variant min-h-[calc(100vh-72px)] sticky top-[72px]">
+                <div class="p-4 mb-2">
+                    <h2 class="text-headline-md font-headline-md text-primary font-bold mb-1 flex items-center gap-2">
+                        <span class="material-symbols-outlined">category</span>
+                        Kategori
+                    </h2>
+                    <p class="text-label-sm font-label-sm text-on-surface-variant">Pilih alat yang kamu butuhkan</p>
+                </div>
+                <nav id="category-list" class="flex flex-col gap-1.5">
+                    <!-- Dynamic categories generated by JS -->
+                </nav>
+
+                <div class="mt-6 px-4 mx-2 border-t border-outline-variant pt-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-label-md font-label-md text-primary uppercase tracking-wider font-bold">Filter Spesifik</h3>
+                        <button onclick="resetFilters()" class="text-[12px] text-secondary hover:underline">Reset</button>
+                    </div>
+                    <div class="flex flex-col gap-3 mb-6">
+                        <label class="flex items-center gap-2.5 cursor-pointer group">
+                            <input id="filter-available" onchange="applyFilters()" checked class="rounded border-outline text-primary focus:ring-primary h-4 w-4 accent-primary" type="checkbox"/>
+                            <span class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors">Hanya yang Tersedia</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 cursor-pointer group">
+                            <input id="filter-premium" onchange="applyFilters()" class="rounded border-outline text-primary focus:ring-primary h-4 w-4 accent-primary" type="checkbox"/>
+                            <span class="text-label-md font-label-md text-on-surface group-hover:text-primary transition-colors flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px] text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                Barang Premium
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-col gap-2 mb-4">
+                        <label class="text-label-sm font-label-sm text-on-surface-variant">Urutkan Harga</label>
+                        <select id="sort-select" onchange="applyFilters()" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-label-md text-on-surface outline-none focus:border-primary">
+                            <option value="default">Rekomendasi SewaLokal</option>
+                            <option value="lowest">Harga Terendah</option>
+                            <option value="highest">Harga Tertinggi</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-2 mb-6">
+                        <label class="text-label-sm font-label-sm text-on-surface-variant">Harga Maksimum / Hari</label>
+                        <div class="flex items-center gap-2">
+                            <span class="text-label-md text-on-surface-variant">Rp</span>
+                            <input id="max-price-input" oninput="applyFilters()" class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-label-md font-label-md focus:border-primary outline-none" placeholder="250000" type="number"/>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary-fixed/30 border border-primary/20 rounded-xl p-3 text-center">
+                        <p class="text-label-sm font-label-sm text-primary font-semibold mb-1">Butuh sewa mingguan?</p>
+                        <p class="text-[11px] text-on-surface-variant">Diskon otomatis hingga 25% untuk sewa di atas 7 hari!</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid Main Area -->
+            <main class="flex-1 p-margin-mobile md:p-gutter overflow-y-auto">
+                <!-- Promo / Hero Banner -->
+                <div class="mb-8 rounded-2xl bg-gradient-to-r from-primary via-[#0f4b33] to-secondary p-6 md:p-8 text-white relative overflow-hidden shadow-lg">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-tertiary-fixed/10 blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10 max-w-xl">
+                        <span class="bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block shadow-sm">Platform Rental #1 di Banjarmasin</span>
+                        <h1 class="text-2xl md:text-4xl font-headline-lg font-extrabold mb-2 leading-tight">Sewa Alat Berkualitas Tanpa Harus Membeli Mahal</h1>
+                        <p class="text-sm md:text-base text-primary-fixed-dim mb-6">Dari perlengkapan kemah di Loksado hingga kamera mirrorless untuk dokumentasi acara, temukan 100+ barang siap sewa dari tetanggamu di Banjarmasin.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="selectCategory('Semua')" class="bg-surface-container-lowest text-primary font-bold px-5 py-2.5 rounded-full text-sm hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all shadow-md">Jelajahi Semua</button>
+                            <button onclick="switchTab('mitra')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-full text-sm transition-all">Sewakan Barangmu</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                    <div>
+                        <h2 id="current-category-title" class="text-headline-lg font-headline-lg font-bold text-on-background flex items-center gap-2">
+                            Semua Barang
+                        </h2>
+                        <p id="result-counter" class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">Menampilkan barang siap sewa di wilayah Banjarmasin</p>
+                    </div>
+                    <!-- Mobile Category pills -->
+                    <div class="flex lg:hidden overflow-x-auto gap-2 pb-2 scrollbar-none" id="mobile-categories"></div>
+                </div>
+
+                <!-- Empty state if search yields no results -->
+                <div id="empty-state" class="hidden py-16 text-center bg-surface-container-low rounded-2xl border border-outline-variant my-6">
+                    <span class="material-symbols-outlined text-6xl text-outline mb-3 block">search_off</span>
+                    <h3 class="text-headline-md font-bold text-on-surface mb-1">Barang Tidak Ditemukan</h3>
+                    <p class="text-body-md text-on-surface-variant max-w-md mx-auto mb-6">Kami tidak menemukan barang dengan kata kunci atau filter tersebut. Coba gunakan kata kunci lain atau reset filter.</p>
+                    <button onclick="resetFilters()" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold text-label-md hover:bg-primary-container transition-all">Reset Pencarian</button>
+                </div>
+
+                <!-- Grid Container -->
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter">
+                    <!-- Products injected dynamically -->
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN 2: RAK PRIBADI (Hidden by default) -->
+        <div id="screen-rak" class="hidden flex-1 p-margin-mobile md:p-gutter max-w-5xl mx-auto w-full fade-in">
+            <div class="mb-8">
+                <h1 class="text-headline-lg font-bold text-primary mb-2 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-3xl">inventory_2</span>
+                    Rak Pribadimu
+                </h1>
+                <p class="text-body-md text-on-surface-variant">Kelola barang yang kamu simpan (wishlist) dan pantau status sewaan yang sedang aktif.</p>
+            </div>
+
+            <!-- Tabs in Rak Pribadi -->
+            <div class="flex border-b border-outline-variant mb-6 gap-6">
+                <button onclick="switchRakSubTab('wishlist')" id="subtab-wishlist-btn" class="pb-3 font-bold text-primary border-b-2 border-primary flex items-center gap-2 text-body-md">
+                    <span class="material-symbols-outlined">favorite</span>
+                    Barang Disimpan (<span id="rak-wishlist-count">0</span>)
+                </button>
+                <button onclick="switchRakSubTab('rentals')" id="subtab-rentals-btn" class="pb-3 font-medium text-on-surface-variant hover:text-primary flex items-center gap-2 text-body-md">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    Sedang Disewa (<span id="rak-rentals-count">1</span>)
+                </button>
+            </div>
+
+            <!-- Wishlist Area -->
+            <div id="rak-wishlist-area" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Active Rentals Area -->
+            <div id="rak-rentals-area" class="hidden flex flex-col gap-4">
+                <!-- Example active rental -->
+                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 flex flex-col md:flex-row gap-5 items-center shadow-sm">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnusYMIQjFi4GMzO7zSKmjMga26CGWISuCHHqdJwqX--KHQuMHyqprCE20fK4thX-2pNfI7a9-nqGDYlKqZYOFo3mdZLDV7o5pMAjtpYEXSpshamilYvlz5ghF13O8FK5lDs2A7-TWeHv1POc0t8-47swH8Yot_nk-NRSJAR3b6bqiOfziuvZ994pRWXVAd0syfgP4LkyhPm_i8bKuI0lv-hnqntroDWNR-l0GHu9GBUl3cRJp9eB_BxP3MH_qV5-_NWVik4EVRMwj" class="w-24 h-24 rounded-lg object-cover bg-surface-variant shrink-0" alt="Camera"/>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-secondary-fixed text-on-secondary-container text-xs font-bold px-2 py-0.5 rounded-full">Sedang Aktif</span>
+                            <span class="text-xs text-on-surface-variant">Kode Sewa: #SL-BJM-8921</span>
+                        </div>
+                        <h3 class="text-body-lg font-bold text-on-surface">Sony a6000 + Kit Lens 16-50mm</h3>
+                        <p class="text-sm text-on-surface-variant mb-2">Penyewa: BJM Gear House • Durasi: 3 Hari (Selesai Besok, 17:00 WITA)</p>
+                        <div class="w-full bg-surface-variant h-2 rounded-full overflow-hidden">
+                            <div class="bg-secondary w-2/3 h-full rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-2 w-full md:w-auto">
+                        <button onclick="showToast('Menghubungi pemilik barang via WhatsApp...')" class="bg-primary text-on-primary px-4 py-2 rounded-full text-label-md font-semibold flex items-center justify-center gap-1.5 hover:bg-primary-container">
+                            <span class="material-symbols-outlined text-sm">chat</span>
+                            Hubungi Pemilik
+                        </button>
+                        <button onclick="showToast('Pengajuan perpanjangan durasi sewa dikirim!')" class="border border-outline-variant text-on-surface hover:bg-surface-container-low px-4 py-2 rounded-full text-label-md font-medium text-center">
+                            Perpanjang Sewa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: MITRA / SEWAKAN BARANG (Hidden by default) -->
+        <div id="screen-mitra" class="hidden flex-1 p-margin-mobile md:p-gutter max-w-4xl mx-auto w-full fade-in">
+            <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-6 md:p-8 shadow-sm">
+                <div class="flex items-center gap-3 mb-6 pb-6 border-b border-outline-variant">
+                    <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-3xl">add_business</span>
+                    </div>
+                    <div>
+                        <h1 class="text-headline-md font-bold text-primary">Sewakan Barangmu di SewaLokal</h1>
+                        <p class="text-label-md text-on-surface-variant">Jadikan alat nganggur di rumahmu jadi penghasilan harian bagi warga Banjarmasin!</p>
+                    </div>
+                </div>
+
+                <form id="listing-form" onsubmit="handleCreateListing(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-label-md font-bold text-on-surface mb-2">Nama Barang <span class="text-error">*</span></label>
+                            <input id="form-name" required placeholder="Contoh: Tenda Camping Eiger Kapasitas 4 Orang" class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+                        </div>
+                        <div>
+                            <label class="block text-label-md font-bold text-on-surface mb-2">Kategori <span class="text-error">*</span></label>
+                            <select id="form-category" required class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none">
+                                <option value="Outdoor">Outdoor Equipment</option>
+                                <option value="Elektronik">Elektronik & Kamera</option>
+                                <option value="Pesta">Pesta & Event</option>
+                                <option value="Kendaraan">Kendaraan</option>
+                                <option value="Alat Pertukangan">Alat Pertukangan</option>
+                                <option value="Hobi">Hobi & Gaming</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-label-md font-bold text-on-surface mb-2">Harga per Hari (Rp) <span class="text-error">*</span></label>
+                            <input id="form-price" type="number" required placeholder="45000" class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none"/>
+                        </div>
+                        <div>
+                            <label class="block text-label-md font-bold text-on-surface mb-2">Wilayah di Banjarmasin <span class="text-error">*</span></label>
+                            <select id="form-location" class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none">
+                                <option value="Banjarmasin Utara">Banjarmasin Utara (Kayutangi)</option>
+                                <option value="Banjarmasin Tengah">Banjarmasin Tengah</option>
+                                <option value="Banjarmasin Selatan">Banjarmasin Selatan</option>
+                                <option value="Banjarmasin Timur">Banjarmasin Timur (Kuripan)</option>
+                                <option value="Banjarmasin Barat">Banjarmasin Barat</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-label-md font-bold text-on-surface mb-2">Status Kualitas</label>
+                            <select id="form-premium" class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none">
+                                <option value="false">Standard Standar</option>
+                                <option value="true">⭐ Premium Quality</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-label-md font-bold text-on-surface mb-2">URL Foto Barang</label>
+                        <input id="form-img" placeholder="https://images.unsplash.com/photo-..." value="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80" class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none"/>
+                        <p class="text-xs text-on-surface-variant mt-1.5">Gunakan URL gambar berkualitas tinggi agar penyewa tertarik.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-label-md font-bold text-on-surface mb-2">Kelengkapan & Persyaratan Sewa</label>
+                        <textarea id="form-desc" rows="3" placeholder="Contoh: Sudah termasuk pasak dan tas tenda. Syarat sewa jaminan KTP asli Banjarmasin." class="w-full rounded-xl border border-outline-variant px-4 py-2.5 text-body-md focus:border-primary outline-none"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-4 pt-4 border-t border-outline-variant">
+                        <button type="button" onclick="switchTab('katalog')" class="px-6 py-2.5 rounded-full border border-outline-variant text-label-md font-semibold hover:bg-surface-container-low">Batal</button>
+                        <button type="submit" class="bg-primary hover:bg-primary-container text-on-primary px-8 py-2.5 rounded-full font-bold text-label-md shadow-md flex items-center gap-2 transition-all">
+                            <span class="material-symbols-outlined">publish</span>
+                            Tayangkan Iklan Sekarang
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-surface-container-lowest rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-outline-variant flex flex-col md:flex-row max-h-[90vh]">
+            <!-- Modal Image Gallery -->
+            <div class="md:w-1/2 bg-surface-variant relative min-h-[260px] md:min-h-full">
+                <img id="modal-img" src="" class="w-full h-full object-cover" alt="Detail Barang"/>
+                <div id="modal-premium-badge" class="absolute top-4 left-4 bg-surface-container-lowest px-3 py-1 rounded-full border border-outline-variant flex items-center gap-1 shadow-md hidden">
+                    <span class="material-symbols-outlined text-[16px] text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                    <span class="text-label-sm font-label-sm font-bold text-on-surface">Premium</span>
+                </div>
+            </div>
+
+            <!-- Modal Info & Rental Booking -->
+            <div class="md:w-1/2 p-6 overflow-y-auto flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span id="modal-category" class="text-xs font-bold uppercase tracking-wider text-secondary bg-secondary-fixed/50 px-2.5 py-1 rounded-md">Outdoor</span>
+                        <button onclick="closeModal()" class="text-on-surface-variant hover:text-on-surface p-1 rounded-full hover:bg-surface-container-low">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+
+                    <h2 id="modal-title" class="text-headline-md font-bold text-on-surface mb-2">Tenda Dome Kapasitas 4 Orang</h2>
+                    <p id="modal-price" class="text-2xl font-headline-lg font-bold text-primary mb-4">Rp 45.000 <span class="text-sm font-normal text-on-surface-variant">/hari</span></p>
+
+                    <div class="bg-surface-container-low rounded-xl p-3.5 mb-4 border border-outline-variant flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-sm shrink-0">
+                            BJM
+                        </div>
+                        <div class="flex-1">
+                            <h4 id="modal-owner" class="text-label-md font-bold text-on-surface">Banjarmasin Outdoor Store</h4>
+                            <p id="modal-location" class="text-xs text-on-surface-variant flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm text-primary">location_on</span>
+                                Banjarmasin Utara (Kayutangi) • ⭐ 4.9 (42 ulasan)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mb-6">
+                        <h4 class="text-label-md font-bold text-on-surface">Deskripsi & Syarat Sewa:</h4>
+                        <p id="modal-desc" class="text-sm text-on-surface-variant leading-relaxed">
+                            Kondisi terawat, anti badai dan anti rembes. Termasuk pasak besi, frame fiber, dan tas ringkas. Syarat sewa melampirkan KTP asli dan deposit jaminan Rp 50.000 yang akan dikembalikan saat barang kembali.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rental Duration Calculator -->
+                <div class="border-t border-outline-variant pt-4 mt-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="text-xs font-bold text-on-surface-variant">PILIH DURASI SEWA:</label>
+                        <select id="rental-days" onchange="calculateRentalPrice()" class="text-sm font-bold bg-surface-container-high border-none rounded-lg px-3 py-1 text-primary focus:ring-0">
+                            <option value="1">1 Hari</option>
+                            <option value="2">2 Hari</option>
+                            <option value="3" selected>3 Hari (Populer)</option>
+                            <option value="5">5 Hari</option>
+                            <option value="7">7 Hari (Hemat 15%)</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center bg-primary-fixed/20 p-3 rounded-xl mb-4">
+                        <span class="text-sm font-medium text-on-surface">Total Biaya Sewa:</span>
+                        <span id="modal-total-price" class="text-lg font-bold text-primary">Rp 135.000</span>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button id="modal-wishlist-btn" onclick="toggleWishlistFromModal()" class="p-3 border border-outline-variant hover:bg-surface-container-low rounded-xl text-on-surface-variant flex items-center justify-center transition-colors">
+                            <span class="material-symbols-outlined">favorite</span>
+                        </button>
+                        <button onclick="confirmRental()" class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-shopping_cart_checkout">shopping_cart_checkout</span>
+                            Ajukan Sewa Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL (EXACT MATCH WITH DESIGN) -->
+    <div id="auth-modal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-surface-container-lowest rounded-2xl max-w-[420px] w-full p-6 md:p-8 shadow-2xl border border-outline-variant relative flex flex-col items-center">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface p-1.5 rounded-full hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Brand Header -->
+            <div class="text-center mb-6 w-full">
+                <span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight block leading-none mb-3">SewaLokal</span>
+                <h2 id="auth-title" class="text-xl md:text-2xl font-headline-lg font-bold text-on-surface mb-1.5">Daftar Akun Baru</h2>
+                <p id="auth-subtitle" class="text-xs md:text-sm text-on-surface-variant">Lengkapi data diri Anda untuk mulai menyewa barang.</p>
+            </div>
+
+            <!-- Form -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="w-full space-y-4">
+                <div id="field-name">
+                    <label class="block text-xs font-bold text-on-surface mb-1.5">Nama Lengkap</label>
+                    <div class="relative flex items-center w-full rounded-xl border border-outline-variant bg-surface-container-lowest focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                        <span class="material-symbols-outlined text-on-surface-variant pl-3.5 pr-2 text-[20px]">person</span>
+                        <input id="auth-input-name" type="text" placeholder="Masukkan nama lengkap" class="w-full py-2.5 pr-4 bg-transparent outline-none text-sm text-on-surface placeholder-on-surface-variant/60 border-none focus:ring-0"/>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-on-surface mb-1.5">Email</label>
+                    <div class="relative flex items-center w-full rounded-xl border border-outline-variant bg-surface-container-lowest focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                        <span class="material-symbols-outlined text-on-surface-variant pl-3.5 pr-2 text-[20px]">mail</span>
+                        <input id="auth-input-email" required type="email" placeholder="nama@email.com" class="w-full py-2.5 pr-4 bg-transparent outline-none text-sm text-on-surface placeholder-on-surface-variant/60 border-none focus:ring-0"/>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="block text-xs font-bold text-on-surface">Password</label>
+                        <a href="#" onclick="showToast('Link reset password telah dikirim ke email'); return false;" id="auth-forgot-pass" class="text-xs text-secondary hover:underline hidden">Lupa Password?</a>
+                    </div>
+                    <div class="relative flex items-center w-full rounded-xl border border-outline-variant bg-surface-container-lowest focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                        <span class="material-symbols-outlined text-on-surface-variant pl-3.5 pr-2 text-[20px]">lock</span>
+                        <input id="auth-input-password" required type="password" placeholder="Minimal 8 karakter" class="w-full py-2.5 pr-10 bg-transparent outline-none text-sm text-on-surface placeholder-on-surface-variant/60 border-none focus:ring-0"/>
+                        <button type="button" onclick="togglePasswordVisibility('auth-input-password', this)" class="absolute right-3 text-on-surface-variant hover:text-on-surface flex items-center">
+                            <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="field-confirm-pass">
+                    <label class="block text-xs font-bold text-on-surface mb-1.5">Ulangi Password</label>
+                    <div class="relative flex items-center w-full rounded-xl border border-outline-variant bg-surface-container-lowest focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+                        <span class="material-symbols-outlined text-on-surface-variant pl-3.5 pr-2 text-[20px]">lock</span>
+                        <input id="auth-input-confirm" type="password" placeholder="Ketik ulang password" class="w-full py-2.5 pr-10 bg-transparent outline-none text-sm text-on-surface placeholder-on-surface-variant/60 border-none focus:ring-0"/>
+                        <button type="button" onclick="togglePasswordVisibility('auth-input-confirm', this)" class="absolute right-3 text-on-surface-variant hover:text-on-surface flex items-center">
+                            <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="field-terms" class="pt-1">
+                    <label class="flex items-start gap-2.5 cursor-pointer">
+                        <input id="auth-input-terms" type="checkbox" class="mt-0.5 rounded border-outline text-primary focus:ring-primary h-4 w-4 accent-primary shrink-0"/>
+                        <span class="text-[11px] text-on-surface-variant leading-tight">
+                            Saya setuju dengan <strong class="text-on-surface font-semibold">Syarat & Ketentuan</strong> dan <strong class="text-on-surface font-semibold">Kebijakan Privasi</strong> SewaLokal.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="pt-2">
+                    <button id="auth-submit-btn" type="submit" class="w-full bg-[#1b4332] hover:bg-[#133023] text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm tracking-wide">
+                        <span id="auth-btn-text">DAFTAR</span>
+                        <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Bottom Switch -->
+            <div class="mt-6 pt-5 border-t border-outline-variant/60 w-full text-center">
+                <p id="auth-switch-text" class="text-xs text-on-surface-variant">
+                    Sudah punya akun? <a href="#" onclick="switchAuthMode('login'); return false;" class="font-bold text-secondary hover:underline ml-1">Masuk di sini</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full px-margin-mobile md:px-margin-desktop py-8 flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-outline-variant mt-auto">
+        <div class="flex flex-col gap-1 text-center md:text-left">
+            <div class="flex items-center justify-center md:justify-start gap-2">
+                <span class="material-symbols-outlined text-primary">handshake</span>
+                <span class="text-headline-md font-headline-md font-bold text-primary">SewaLokal</span>
+            </div>
+            <span class="text-label-sm font-label-sm text-on-surface-variant">© 2024 SewaLokal Banjarmasin. Platform Sewa Menyewa Tetangga Terpercaya.</span>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-6">
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md hover:underline" href="#" onclick="showToast('Halaman Tentang Kami'); return false;">Tentang Kami</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md hover:underline" href="#" onclick="showToast('Cara Menyewa: Pilih Barang -> Hubungi Pemilik -> Ambil Barang'); return false;">Cara Menyewa</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md hover:underline" href="#" onclick="switchTab('mitra'); return false;">Buka Toko</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md hover:underline" href="#" onclick="showToast('Layanan Bantuan 24/7 SewaLokal BJM'); return false;">Bantuan</a>
+            <a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md hover:underline" href="#">Kebijakan Privasi</a>
+        </nav>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Mock Catalog Data (Original 3 + Rich items across categories)
+        let products = [
+            {
+                id: 1,
+                name: "Tenda Dome Kapasitas 4 Orang",
+                price: 45000,
+                category: "Outdoor",
+                premium: true,
+                status: "Tersedia",
+                owner: "Banjarmasin Outdoor Store",
+                location: "Banjarmasin Utara (Kayutangi)",
+                desc: "Tenda anti badai ganda dengan ventilasi baik. Sudah termasuk frame fiber dan pasak besi siap pakai di alam liar.",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDDCUnx3_DHZyMihfGfyPtqcCPhkTyKgv9-J9JhfQKovU6qa1dRR6mCnMuuS9MUE91n9fkqygw6Yhf8u7a3tZzMVINVRriPUILyk4tJuP3AaoQLCyE8UKfGFZ9CRpxe0avZWf7D3TA1sTcwFhDNdTmgTc1ggejxkV52BidC2RUacHUiztzP0tj03VNwsc3eHBHchnd_TGq_yHk8k0qA5xMBahPwKJYKlGNK5dWxbjA4bsZ2OxxNSs7E58UQfww6AVJ-n71LftE4k2xj"
+            },
+            {
+                id: 2,
+                name: "Sony a6000 + Kit Lens 16-50mm",
+                price: 120000,
+                category: "Elektronik",
+                premium: false,
+                status: "Disewa",
+                owner: "Lensa BJM Rental",
+                location: "Banjarmasin Tengah",
+                desc: "Kamera mirrorless ringkas hasil tajam untuk dokumentasi liburan, cafe hunting, atau event resepsi. Bonus memory card 64GB dan tas.",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDnusYMIQjFi4GMzO7zSKmjMga26CGWISuCHHqdJwqX--KHQuMHyqprCE20fK4thX-2pNfI7a9-nqGDYlKqZYOFo3mdZLDV7o5pMAjtpYEXSpshamilYvlz5ghF13O8FK5lDs2A7-TWeHv1POc0t8-47swH8Yot_nk-NRSJAR3b6bqiOfziuvZ994pRWXVAd0syfgP4LkyhPm_i8bKuI0lv-hnqntroDWNR-l0GHu9GBUl3cRJp9eB_BxP3MH_qV5-_NWVik4EVRMwj"
+            },
+            {
+                id: 3,
+                name: "Sleeping Bag Polar Tebal",
+                price: 15000,
+                category: "Outdoor",
+                premium: true,
+                status: "Tersedia",
+                owner: "Banjarmasin Outdoor Store",
+                location: "Banjarmasin Utara (Kayutangi)",
+                desc: "Sleeping bag polar bulu hangat cocok untuk camping di Loksado atau Halau-Halau. Bersih, wangi, dan baru dicuci laundry.",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAGI8NGRxR-GEsz1RudG6A-uKVDYhD2OjMQn6HHab4I7eunKvcLDYjXp5i8q0uMLYg9P_AtUoY7X-EuxzIAjoyng7WogOfrbgshAkJocNLWKSj7xIf4HCE0kjBKqB_D-nTiv2DfJgxjCGJ_hRYZH26Kz2smq5r0qF8EsxTMEKVxWJulmTY8IKcZfv00ExH_KwhKKqilfCNHci8GFpRo7RwMqnbq1x9g-YJWfu9n08hGEHV7iyXVgYkzSnar9KSHRJ_bdHBNWLffn0TJ"
+            },
+            {
+                id: 4,
+                name: "DJI Mavic 3 Pro Drone Cinematic",
+                price: 350000,
+                category: "Elektronik",
+                premium: true,
+                status: "Tersedia",
+                owner: "Borneo Sky Cam",
+                location: "Banjarmasin Timur",
+                desc: "Drone kamera Hasselblad 4K untuk video cinematic profesional. Paket fly more combo dengan 3 baterai cadangan.",
+                img: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                name: "Sound System Portable JBL 1000W + 2 Mic",
+                price: 175000,
+                category: "Pesta",
+                premium: false,
+                status: "Tersedia",
+                owner: "BJM Party Gear",
+                location: "Banjarmasin Selatan",
+                desc: "Speaker party bluetooth dengan bass menggelegar dan 2 mikrofon wireless. Sangat cocok untuk ulang tahun, arisan, dan gathering.",
+                img: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                name: "Motor Honda ADV 160cc Touring",
+                price: 130000,
+                category: "Kendaraan",
+                premium: true,
+                status: "Tersedia",
+                owner: "Sewa Motor Banua",
+                location: "Banjarmasin Tengah",
+                desc: "Motor matic adventure tangguh untuk keliling kota Banjarmasin atau perjalanan ke luar kota. Sudah termasuk 2 helm SNI & jas hujan.",
+                img: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                name: "Bor Impact Bosch Heavy Duty + Mata Bor",
+                price: 55000,
+                category: "Alat Pertukangan",
+                premium: false,
+                status: "Tersedia",
+                owner: "Gudang Perkakas BJM",
+                location: "Banjarmasin Barat",
+                desc: "Mesin bor beton profesional daya tinggi. Cocok untuk proyek renovasi rumah atau pasang rak dinding.",
+                img: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                name: "Nintendo Switch OLED + 15 Games Top",
+                price: 85000,
+                category: "Hobi",
+                premium: true,
+                status: "Tersedia",
+                owner: "Banua Gaming Hub",
+                location: "Banjarmasin Utara",
+                desc: "Konsol game layar OLED jernih lengkap dengan Mario Kart, Zelda, FIFA, dan Overcooked untuk main seru bersama teman.",
+                img: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 9,
+                name: "Kursi Lipat Camping Eiger Ultralight",
+                price: 20000,
+                category: "Outdoor",
+                premium: false,
+                status: "Tersedia",
+                owner: "Banjarmasin Outdoor Store",
+                location: "Banjarmasin Utara",
+                desc: "Kursi lipat santai ringan menahan beban hingga 120kg. Mudah dibawa dengan sepeda motor.",
+                img: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        let categories = [
+            { name: "Semua", icon: "apps" },
+            { name: "Outdoor", icon: "terrain" },
+            { name: "Elektronik", icon: "devices" },
+            { name: "Pesta", icon: "celebration" },
+            { name: "Kendaraan", icon: "directions_car" },
+            { name: "Alat Pertukangan", icon: "construction" },
+            { name: "Hobi", icon: "sports_esports" }
+        ];
+
+        let selectedCategory = "Semua";
+        let searchQuery = "";
+        let wishlist = new Set([3]); // Sleeping bag saved by default
+        let currentModalProduct = null;
+        let currentAuthMode = 'register';
+        let currentUser = null; // null when logged out
+
+        // Initialize App
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderProducts();
+            renderWishlist();
+            updateCounters();
+            updateAuthUI();
+        });
+
+        // Auth Modal Handlers
+        function openAuthModal(mode = 'register') {
+            switchAuthMode(mode);
+            const modal = document.getElementById("auth-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => modal.classList.remove("opacity-0"), 10);
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById("auth-modal");
+            modal.classList.add("opacity-0");
+            setTimeout(() => modal.classList.add("hidden"), 300);
+        }
+
+        function switchAuthMode(mode) {
+            currentAuthMode = mode;
+            const title = document.getElementById("auth-title");
+            const subtitle = document.getElementById("auth-subtitle");
+            const fieldName = document.getElementById("field-name");
+            const fieldConfirm = document.getElementById("field-confirm-pass");
+            const fieldTerms = document.getElementById("field-terms");
+            const btnText = document.getElementById("auth-btn-text");
+            const switchText = document.getElementById("auth-switch-text");
+            const forgotPass = document.getElementById("auth-forgot-pass");
+            const inputName = document.getElementById("auth-input-name");
+            const inputConfirm = document.getElementById("auth-input-confirm");
+            const inputTerms = document.getElementById("auth-input-terms");
+
+            if (mode === 'register') {
+                title.innerText = "Daftar Akun Baru";
+                subtitle.innerText = "Lengkapi data diri Anda untuk mulai menyewa barang.";
+                fieldName.classList.remove("hidden");
+                fieldConfirm.classList.remove("hidden");
+                fieldTerms.classList.remove("hidden");
+                forgotPass.classList.add("hidden");
+                btnText.innerText = "DAFTAR";
+                inputName.required = true;
+                inputConfirm.required = true;
+                inputTerms.required = true;
+                switchText.innerHTML = `Sudah punya akun? <a href="#" onclick="switchAuthMode('login'); return false;" class="font-bold text-secondary hover:underline ml-1">Masuk di sini</a>`;
+            } else {
+                title.innerText = "Masuk ke SewaLokal";
+                subtitle.innerText = "Silakan masuk dengan email dan password Anda.";
+                fieldName.classList.add("hidden");
+                fieldConfirm.classList.add("hidden");
+                fieldTerms.classList.add("hidden");
+                forgotPass.classList.remove("hidden");
+                btnText.innerText = "MASUK";
+                inputName.required = false;
+                inputConfirm.required = false;
+                inputTerms.required = false;
+                switchText.innerHTML = `Belum punya akun? <a href="#" onclick="switchAuthMode('register'); return false;" class="font-bold text-secondary hover:underline ml-1">Daftar di sini</a>`;
+            }
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector("span");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.innerText = "visibility";
+            } else {
+                input.type = "password";
+                icon.innerText = "visibility_off";
+            }
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById("auth-input-email").value;
+            const pass = document.getElementById("auth-input-password").value;
+
+            if (currentAuthMode === 'register') {
+                const name = document.getElementById("auth-input-name").value;
+                const confirmPass = document.getElementById("auth-input-confirm").value;
+
+                if (pass !== confirmPass) {
+                    showToast("❌ Password dan Ulangi Password tidak cocok!");
+                    return;
+                }
+                currentUser = { name: name || "Warga Banjarmasin", email: email };
+                showToast(`🎉 Selamat datang, ${currentUser.name}! Akun berhasil dibuat.`);
+            } else {
+                // Login
+                const nameFromEmail = email.split('@')[0];
+                const capitalizedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+                currentUser = { name: capitalizedName, email: email };
+                showToast(`✅ Berhasil masuk! Selamat datang kembali, ${currentUser.name}.`);
+            }
+
+            closeAuthModal();
+            updateAuthUI();
+        }
+
+        function updateAuthUI() {
+            const authNavContainer = document.getElementById("auth-nav-container");
+            const userProfileContainer = document.getElementById("user-profile-container");
+            const mobileLoginBtn = document.getElementById("mobile-login-btn");
+
+            if (currentUser) {
+                authNavContainer.classList.add("hidden");
+                userProfileContainer.classList.remove("hidden");
+                document.getElementById("user-display-name").innerText = currentUser.name;
+                document.getElementById("user-display-email").innerText = currentUser.email;
+                document.getElementById("user-avatar-text").innerText = currentUser.name.charAt(0).toUpperCase();
+                if (mobileLoginBtn) mobileLoginBtn.innerText = currentUser.name.split(" ")[0];
+            } else {
+                authNavContainer.classList.remove("hidden");
+                userProfileContainer.classList.add("hidden");
+                if (mobileLoginBtn) mobileLoginBtn.innerText = "Masuk";
+            }
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById("profile-dropdown");
+            dropdown.classList.toggle("hidden");
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            toggleProfileDropdown();
+            updateAuthUI();
+            showToast("👋 Anda telah keluar dari akun.");
+        }
+
+        // Switch Main Tabs
+        function switchTab(tab) {
+            document.getElementById("screen-katalog").classList.add("hidden");
+            document.getElementById("screen-rak").classList.add("hidden");
+            document.getElementById("screen-mitra").classList.add("hidden");
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("bg-primary-fixed/50", "text-primary", "font-bold");
+                btn.classList.add("text-on-surface-variant", "font-medium");
+            });
+
+            document.getElementById(`screen-${tab}`).classList.remove("hidden");
+            let activeNav = document.getElementById(`nav-${tab}`);
+            if (activeNav) {
+                activeNav.classList.remove("text-on-surface-variant", "font-medium");
+                activeNav.classList.add("bg-primary-fixed/50", "text-primary", "font-bold");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Switch Sub Tabs inside Rak Pribadi
+        function switchRakSubTab(subtab) {
+            const wishlistBtn = document.getElementById("subtab-wishlist-btn");
+            const rentalsBtn = document.getElementById("subtab-rentals-btn");
+            const wishlistArea = document.getElementById("rak-wishlist-area");
+            const rentalsArea = document.getElementById("rak-rentals-area");
+
+            if (subtab === "wishlist") {
+                wishlistBtn.classList.add("font-bold", "text-primary", "border-b-2", "border-primary");
+                wishlistBtn.classList.remove("text-on-surface-variant");
+                rentalsBtn.classList.remove("font-bold", "text-primary", "border-b-2", "border-primary");
+                rentalsBtn.classList.add("text-on-surface-variant");
+                wishlistArea.classList.remove("hidden");
+                rentalsArea.classList.add("hidden");
+            } else {
+                rentalsBtn.classList.add("font-bold", "text-primary", "border-b-2", "border-primary");
+                rentalsBtn.classList.remove("text-on-surface-variant");
+                wishlistBtn.classList.remove("font-bold", "text-primary", "border-b-2", "border-primary");
+                wishlistBtn.classList.add("text-on-surface-variant");
+                rentalsArea.classList.remove("hidden");
+                wishlistArea.classList.add("hidden");
+            }
+        }
+
+        // Render Sidebar and Mobile Categories
+        function renderCategories() {
+            const listContainer = document.getElementById("category-list");
+            const mobileContainer = document.getElementById("mobile-categories");
+            listContainer.innerHTML = "";
+            mobileContainer.innerHTML = "";
+
+            categories.forEach(cat => {
+                const isActive = selectedCategory === cat.name;
+                
+                // Sidebar item
+                const btn = document.createElement("button");
+                btn.onclick = () => selectCategory(cat.name);
+                btn.className = isActive
+                    ? "bg-primary-container text-on-primary-container font-bold rounded-full px-4 py-3 flex items-center gap-3 transition-transform scale-[0.98] shadow-sm"
+                    : "text-on-surface-variant hover:bg-surface-variant rounded-full px-4 py-3 flex items-center gap-3 transition-all";
+                btn.innerHTML = `
+                    <span class="material-symbols-outlined">${cat.icon}</span>
+                    <span class="text-label-md font-label-md">${cat.name}</span>
+                `;
+                listContainer.appendChild(btn);
+
+                // Mobile pill
+                const mobileBtn = document.createElement("button");
+                mobileBtn.onclick = () => selectCategory(cat.name);
+                mobileBtn.className = isActive
+                    ? "px-4 py-1.5 rounded-full text-xs font-bold bg-primary text-on-primary shadow-sm whitespace-nowrap flex items-center gap-1.5"
+                    : "px-4 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface hover:bg-surface-variant whitespace-nowrap flex items-center gap-1.5";
+                mobileBtn.innerHTML = `<span class="material-symbols-outlined text-[14px]">${cat.icon}</span> ${cat.name}`;
+                mobileContainer.appendChild(mobileBtn);
+            });
+        }
+
+        function selectCategory(categoryName) {
+            selectedCategory = categoryName;
+            document.getElementById("current-category-title").innerHTML = categoryName === "Semua" ? "Semua Barang" : `${categoryName} Equipment`;
+            renderCategories();
+            applyFilters();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.toLowerCase();
+            const clearBtn = document.getElementById("clear-search");
+            if (val.length > 0) clearBtn.classList.remove("hidden");
+            else clearBtn.classList.add("hidden");
+            applyFilters();
+        }
+
+        function clearSearch() {
+            document.getElementById("search-input").value = "";
+            searchQuery = "";
+            document.getElementById("clear-search").classList.add("hidden");
+            applyFilters();
+        }
+
+        function resetFilters() {
+            selectedCategory = "Semua";
+            searchQuery = "";
+            document.getElementById("search-input").value = "";
+            document.getElementById("clear-search").classList.add("hidden");
+            document.getElementById("filter-available").checked = false;
+            document.getElementById("filter-premium").checked = false;
+            document.getElementById("sort-select").value = "default";
+            document.getElementById("max-price-input").value = "";
+            renderCategories();
+            applyFilters();
+            showToast("Filter pencarian telah direset");
+        }
+
+        // Filter and Render Products
+        function applyFilters() {
+            const onlyAvailable = document.getElementById("filter-available").checked;
+            const onlyPremium = document.getElementById("filter-premium").checked;
+            const sortOrder = document.getElementById("sort-select").value;
+            const maxPriceVal = document.getElementById("max-price-input").value;
+            const maxPrice = maxPriceVal ? parseInt(maxPriceVal) : Infinity;
+
+            let filtered = products.filter(item => {
+                const matchCategory = selectedCategory === "Semua" || item.category === selectedCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery) || item.location.toLowerCase().includes(searchQuery);
+                const matchAvailable = !onlyAvailable || item.status === "Tersedia";
+                const matchPremium = !onlyPremium || item.premium;
+                const matchPrice = item.price <= maxPrice;
+                return matchCategory && matchSearch && matchAvailable && matchPremium && matchPrice;
+            });
+
+            if (sortOrder === "lowest") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOrder === "highest") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            renderProducts(filtered);
+        }
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function renderProducts(list = products) {
+            const grid = document.getElementById("product-grid");
+            const emptyState = document.getElementById("empty-state");
+            const counter = document.getElementById("result-counter");
+
+            counter.innerText = `Menampilkan ${list.length} barang di Banjarmasin`;
+
+            if (list.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = list.map(item => {
+                const isSaved = wishlist.has(item.id);
+                const statusColor = item.status === "Tersedia"
+                    ? "bg-[#e6f4ea] text-[#137333]"
+                    : "bg-[#fce8e6] text-[#c5221f]";
+                const dotColor = item.status === "Tersedia" ? "bg-[#137333]" : "bg-[#c5221f]";
+
+                return `
+                <article onclick="openModal(${item.id})" class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-[0_12px_32px_rgba(1,45,29,0.14)] transition-all duration-300 flex flex-col group cursor-pointer relative card-hover">
+                    ${item.premium ? `
+                    <div class="absolute top-3 left-3 bg-surface-container-lowest/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-outline-variant flex items-center gap-1 z-10 shadow-sm">
+                        <span class="material-symbols-outlined text-[16px] text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        <span class="text-label-sm font-label-sm font-bold text-on-surface">Premium</span>
+                    </div>` : ""}
+
+                    <button onclick="toggleWishlist(event, ${item.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm flex items-center justify-center z-10 shadow-sm hover:scale-110 transition-transform ${isSaved ? 'text-[#c5221f]' : 'text-on-surface-variant'}">
+                        <span class="material-symbols-outlined text-[20px]" style="${isSaved ? "font-variation-settings: 'FILL' 1;" : ""}">favorite</span>
+                    </button>
+
+                    <div class="aspect-[4/3] w-full bg-surface-variant relative overflow-hidden">
+                        <img class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" src="${item.img}" alt="${item.name}"/>
+                        <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-xs text-white text-[11px] px-2 py-0.5 rounded-md flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[13px]">location_on</span>
+                            ${item.location.split(" ")[0]}
+                        </div>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-1">
+                        <h3 class="text-body-lg font-body-lg text-on-surface font-semibold mb-1 truncate group-hover:text-primary transition-colors">${item.name}</h3>
+                        <p class="text-headline-md font-headline-md font-bold text-primary mb-4">${formatRupiah(item.price)}<span class="text-body-md font-body-md font-normal text-on-surface-variant">/hari</span></p>
+                        
+                        <div class="mt-auto flex items-center justify-between pt-3 border-t border-outline-variant/60">
+                            <div class="${statusColor} px-3 py-1 rounded-full flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+                                <span class="text-label-sm font-label-sm font-semibold">${item.status}</span>
+                            </div>
+                            <span class="text-secondary font-bold hover:underline text-label-md flex items-center gap-0.5">
+                                Detail
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        // Toggle Wishlist
+        function toggleWishlist(e, id) {
+            e.stopPropagation();
+            if (wishlist.has(id)) {
+                wishlist.delete(id);
+                showToast("Barang dihapus dari Rak Pribadi");
+            } else {
+                wishlist.add(id);
+                showToast("Barang disimpan ke Rak Pribadi ❤️");
+            }
+            renderProducts();
+            renderWishlist();
+            updateCounters();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById("rak-wishlist-area");
+            const list = products.filter(p => wishlist.has(p.id));
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                <div class="col-span-full py-16 text-center bg-surface-container-low rounded-2xl border border-outline-variant">
+                    <span class="material-symbols-outlined text-6xl text-outline mb-2 block">favorite_border</span>
+                    <h3 class="text-headline-md font-bold text-on-surface mb-1">Belum Ada Barang Disimpan</h3>
+                    <p class="text-sm text-on-surface-variant mb-6">Kamu bisa menekan tombol hati pada katalog barang untuk menyimpannya di sini.</p>
+                    <button onclick="switchTab('katalog')" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold">Jelajahi Katalog</button>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+            <article onclick="openModal(${item.id})" class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group cursor-pointer relative">
+                <button onclick="toggleWishlist(event, ${item.id})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-[#c5221f] flex items-center justify-center shadow-md z-10">
+                    <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">delete</span>
+                </button>
+                <div class="aspect-[4/3] w-full bg-surface-variant overflow-hidden">
+                    <img src="${item.img}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-on-surface truncate">${item.name}</h3>
+                    <p class="text-primary font-bold mt-1">${formatRupiah(item.price)}/hari</p>
+                    <button class="w-full mt-3 bg-primary/10 hover:bg-primary text-primary hover:text-on-primary py-2 rounded-lg font-semibold transition-colors text-sm">Lihat Detail Sewa</button>
+                </div>
+            </article>
+            `).join("");
+        }
+
+        function updateCounters() {
+            const count = wishlist.size;
+            const badge = document.getElementById("wishlist-badge");
+            const navCount = document.getElementById("nav-heart-count");
+            const rakCount = document.getElementById("rak-wishlist-count");
+
+            rakCount.innerText = count;
+            if (count > 0) {
+                badge.innerText = count;
+                badge.classList.remove("hidden");
+                navCount.innerText = count;
+                navCount.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+                navCount.classList.add("hidden");
+            }
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+            currentModalProduct = item;
+
+            document.getElementById("modal-img").src = item.img;
+            document.getElementById("modal-title").innerText = item.name;
+            document.getElementById("modal-price").innerHTML = `${formatRupiah(item.price)} <span class="text-sm font-normal text-on-surface-variant">/hari</span>`;
+            document.getElementById("modal-category").innerText = item.category;
+            document.getElementById("modal-owner").innerText = item.owner;
+            document.getElementById("modal-location").innerHTML = `<span class="material-symbols-outlined text-sm text-primary">location_on</span> ${item.location} • ⭐ 4.9 (Terverifikasi)`;
+            document.getElementById("modal-desc").innerText = item.desc;
+
+            const badge = document.getElementById("modal-premium-badge");
+            if (item.premium) badge.classList.remove("hidden");
+            else badge.classList.add("hidden");
+
+            const wishBtn = document.getElementById("modal-wishlist-btn");
+            const isSaved = wishlist.has(item.id);
+            wishBtn.innerHTML = `<span class="material-symbols-outlined text-xl" style="${isSaved ? "font-variation-settings: 'FILL' 1; color: #c5221f;" : ""}">favorite</span>`;
+
+            calculateRentalPrice();
+
+            const modal = document.getElementById("detail-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => modal.classList.remove("opacity-0"), 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("detail-modal");
+            modal.classList.add("opacity-0");
+            setTimeout(() => modal.classList.add("hidden"), 300);
+        }
+
+        function calculateRentalPrice() {
+            if (!currentModalProduct) return;
+            const days = parseInt(document.getElementById("rental-days").value);
+            let total = currentModalProduct.price * days;
+            if (days >= 7) total = total * 0.85; // 15% discount for weekly
+            document.getElementById("modal-total-price").innerText = formatRupiah(total);
+        }
+
+        function toggleWishlistFromModal() {
+            if (!currentModalProduct) return;
+            if (wishlist.has(currentModalProduct.id)) {
+                wishlist.delete(currentModalProduct.id);
+                showToast("Dihapus dari Rak Pribadi");
+            } else {
+                wishlist.add(currentModalProduct.id);
+                showToast("Disimpan ke Rak Pribadi ❤️");
+            }
+            renderProducts();
+            renderWishlist();
+            updateCounters();
+            openModal(currentModalProduct.id);
+        }
+
+        function confirmRental() {
+            if (!currentModalProduct) return;
+            if (!currentUser) {
+                closeModal();
+                openAuthModal('login');
+                showToast("Silakan masuk atau daftar akun terlebih dahulu untuk menyewa");
+                return;
+            }
+            closeModal();
+            showToast(`🎉 Permintaan sewa "${currentModalProduct.name}" berhasil dikirim ke pemilik!`);
+            setTimeout(() => switchTab('rak'), 800);
+        }
+
+        // Add New Listing
+        function handleCreateListing(e) {
+            e.preventDefault();
+            if (!currentUser) {
+                openAuthModal('login');
+                showToast("Silakan masuk atau daftar akun terlebih dahulu untuk pasang iklan");
+                return;
+            }
+            const name = document.getElementById("form-name").value;
+            const category = document.getElementById("form-category").value;
+            const price = parseInt(document.getElementById("form-price").value);
+            const location = document.getElementById("form-location").value;
+            const premium = document.getElementById("form-premium").value === "true";
+            const img = document.getElementById("form-img").value;
+            const desc = document.getElementById("form-desc").value;
+
+            const newItem = {
+                id: products.length + 1,
+                name,
+                category,
+                price,
+                location,
+                premium,
+                status: "Tersedia",
+                owner: `${currentUser.name} (Mitra SewaLokal)`,
+                desc: desc || "Barang sewaan berkualitas dari mitra terpercaya SewaLokal Banjarmasin.",
+                img: img || "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=800&q=80"
+            };
+
+            products.unshift(newItem);
+            renderProducts();
+            switchTab('katalog');
+            showToast("✨ Iklan sewa barangmu berhasil ditayangkan di katalog!");
+            e.target.reset();
+        }
+
+        // Toast Notification System
+        function showToast(msg) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "bg-primary text-on-primary px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 font-semibold text-sm transition-all transform translate-y-4 opacity-0 border border-primary-fixed/20 pointer-events-auto";
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-[#66ff8e]">check_circle</span>
+                <span>${msg}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.remove("translate-y-4", "opacity-0"), 10);
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
